@@ -5,6 +5,10 @@
   </picture>
 </h1>
 
+## Leonida Menu v0.7 · leonidaCN 中文版
+
+**Windows / VODKA** · [K7 daily 中文表（4,413 条）、校验与本地打包](windows/README.md) · 需自备 K7 DLL 和资源，未包含 Windows DLL 源码。
+
 **PengVIn / SteamOS** · [leonidaCN K7 R4 中文菜单源码、构建与安装](linux/README.md) · Requires your own K7 assets and Chinese language table.
 
 ## Leonida Menu v0.6 for LarpCity
