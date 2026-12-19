@@ -7,7 +7,7 @@
 
 **PengVIn / SteamOS** · [leonidaCN K7 R4 中文菜单源码、构建与安装](linux/README.md) · Requires your own K7 assets and Chinese language table.
 
-## LarpCity v0.6
+## Leonida Menu v0.6 for LarpCity
 
 AlexZero's Leonida Menu v0.6 for GTA VI story mode on [LarpCity](https://github.com/larpcity/larp).
 
