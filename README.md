@@ -5,6 +5,10 @@
   </picture>
 </h1>
 
+**PengVIn / SteamOS** · [leonidaCN K7 R4 中文菜单源码、构建与安装](linux/README.md) · Requires your own K7 assets and Chinese language table.
+
+## LarpCity v0.6
+
 AlexZero's Leonida Menu v0.6 for GTA VI story mode on [LarpCity](https://github.com/larpcity/larp).
 
 <img src="docs/img/vehicle-spawner.jpg" alt="Vehicle spawner" width="100%">
