@@ -27,5 +27,5 @@ with tempfile.TemporaryDirectory(dir=d,prefix='.k7-update-') as tmp:
     ctypes.CDLL(str(P(tmp)/'leonidaCN.so')).pengvin_mod_entry
     for name in ['leonidaCN.so','mod.toml']:
         (P(tmp)/name).replace(d/name)
-print('leonidaCN R3 OK',d)
+print('leonidaCN R4 OK',d)
 PY

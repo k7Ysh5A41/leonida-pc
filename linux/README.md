@@ -1,4 +1,4 @@
-# leonidaCN K7 for PengVIn
+# leonidaCN K7 for PengVIn R4
 
 Linux x86-64 · PengVIn 0.3.0 · ABI 1.4 · title 1.0.2.1
 
@@ -20,3 +20,7 @@ K7 的前 1024 字节状态与入口代码原本共享一页。R2 把该页设�
 运行 `bash tests/run.sh "/path/to/mods/leonidaCN"` 可在临时副本上测试两种地址布局。测试在子进程单步执行出错的写入，检查目标值、语言表、热键和收藏。需要允许 x86 单步调试。测试不覆盖实际游戏 HUD、模型替换、动画与远距离传送。
 
 Leonida Menu by AlexZero. PC port by wiktorekdev. Linux adaptation based on src/v06.c. PengVIn SDK from 9293224623de3e6800214d2cdaad20cc475cdb5d, see src/LICENSE.PengVIn.
+
+## R4
+已有 R3 时退出游戏和启动器，在解压目录运行 bash Update.sh 即可。保留原来的语言表和设置。
+修正高地址布局下三个读取旧地址的位置，包括走路姿势崩溃记录中的返回点。显示文字时使用原有 language.json 补译纯文本及 HTML 标签内的独立文本。未匹配的动态短语保留原文。日志 R4 Chinese status=0 entries=4413 表示标准 K7 中文表已加载。实机复测项目为露西亚的走路姿势。

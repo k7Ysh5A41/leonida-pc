@@ -29,9 +29,37 @@ static char* show_combo(char*dst,char*end){
 static char* cn_buttons(char*dst,char*end,const char*src){
  char*r=buttons(dst,end,src);return keyboardMode&&r&&r>=dst&&r<=end?key_names(dst,r):r;
 }
+static uint8_t dictionary[0x20000];
+static uint32_t entries;
+static const char* translate_span(const char*s,size_t n){
+ uint32_t h=fnv1a(s,n),lo=0,hi=entries;
+ while(lo<hi){
+  uint32_t m=(lo+hi)/2;const uint8_t*p=dictionary+8+m*8;
+  uint32_t key=lan_word(p);
+  if(key==h)return (const char*)dictionary+lan_word(p+4);
+  if(key<h)lo=m+1;else hi=m;
+ }
+ return NULL;
+}
+static const char* localize(const char*s,char*out,size_t cap){
+ const char*p=s;size_t used=0;
+ while(*p){
+  size_t n=*p=='<'?strcspn(p,">"):strcspn(p,"<");
+  const char*t=*p=='<'?NULL:translate_span(p,n);
+  if(*p=='<'&&p[n])n++;
+  size_t k=t?strlen(t):n;
+  if(k>=cap-used)return s;
+  memcpy(out+used,t?t:p,k);used+=k;p+=n;
+ }
+ out[used]=0;return out;
+}
 static int cn_field(uintptr_t movie,void*obj,const char*name,unsigned type,uintptr_t value,void*out){
  if(type==6&&value&&name&&(!strcmp(name,"htmlText")||!strcmp(name,"text"))){
   const char*raw=(const char*)value;size_t len=strnlen(raw,6144);
+  char localized[6144];
+  if(len&&len<6144&&entries){
+   raw=localize(raw,localized,sizeof localized);value=(uintptr_t)raw;
+  }
   if(len&&len<6144&&strpbrk(raw,"\xE2\xE3\xE4\xE5\xE6\xE7\xE8\xE9\xEF")){
    _Alignas(16) uint8_t temp[48]={0};
    field(movie,obj,"embedFonts",2,1,temp);
@@ -53,6 +81,10 @@ static int cn_field(uintptr_t movie,void*obj,const char*name,unsigned type,uintp
  return field(movie,obj,name,type,value,out);
 }
 static int cn_setup(void){
+ int line=0,col=0;unsigned dropped=0;uint32_t bytes=0;
+ int status=lg_build(dictionary,sizeof dictionary,&bytes,&line,&col,&dropped);
+ if(!status)entries=lan_word(dictionary);
+ LOG("R4 Chinese status=%d entries=%u",status,entries);
  uint8_t*stubs=(void*)(CTRL_BASE+0xf0000);
  comboLabel=hook_menu(0xae04b,show_combo,stubs);
  buttons=hook_menu(0xb94cc,cn_buttons,stubs+64);

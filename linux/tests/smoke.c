@@ -35,6 +35,12 @@ if(argc>2)assert(alloc_at(0x10000,0xffff0000ULL));
  pengvin_host_api_t h={.abi_version=1,.size=sizeof h,.title_image_size=0xb000000,.title_base=0x140000000,.mod_dir={(void*)argv[1],strlen(argv[1])},.memory.read=read8,.hooks.stage_patch=testslot,.input.is_key_down=nodown,.natives.on_script_thread=yes};
  pengvin_mod_callbacks_t c={0};assert(pengvin_mod_entry(&h,&c));
  assert(prepare());assert(L.entry==0x35f&&L.open==0x17f9b8);
+char cn[256];assert(!strcmp(localize("<font>Player</font>",cn,sizeof cn),"<font>玩家</font>"));
+ if(argc>2){
+  uint64_t ptr;memcpy(&ptr,(void*)(WIDE_BASE+16*2485+2),8);
+  printf("full target %lx\n",ptr);assert(ptr==g_low+0x21b0);
+  assert(!memcmp((void*)(WIDE_BASE+16*2486+2),&ptr,8));
+ }
 replay();
  uint8_t*buf=(void*)(MENU_BASE+0x1b1000);memcpy(buf,"LAG1",4);
  Mailbox r={.op=5,.ptr=(uintptr_t)buf,.cap=131072};uint32_t n;
